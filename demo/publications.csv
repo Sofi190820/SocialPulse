@@ -1,0 +1,158 @@
+id,date,texte
+P001,2026-12-01,Livraison : Service rapide. Dossier 1
+P002,2026-12-01,Support : Je ne suis pas satisfait. Dossier 2
+P003,2026-12-01,Commande : Mise à jour prévue. Dossier 3
+P004,2026-12-01,Paiement : Jamais content. Dossier 4
+P005,2026-12-01,Application : Excellent. Dossier 5
+P006,2026-12-01,Notifications : Pas mauvais. Dossier 6
+P007,2026-12-01,Compte : Accès lent. Dossier 7
+P008,2026-12-01,Catalogue : Test effectué. Dossier 8
+P009,2026-12-01,Livraison : Avis décevant. Dossier 9
+P010,2026-12-01,Support : Suivi efficace. Dossier 10
+P011,2026-12-01,Commande : Consultation du site. Dossier 11
+P012,2026-12-02,Paiement : Service rapide. Dossier 12
+P013,2026-12-02,Application : Je ne suis pas satisfait. Dossier 13
+P014,2026-12-02,Notifications : Mise à jour prévue. Dossier 14
+P015,2026-12-02,Compte : Jamais content. Dossier 15
+P016,2026-12-02,Catalogue : Excellent. Dossier 16
+P017,2026-12-02,Livraison : Pas mauvais. Dossier 17
+P018,2026-12-02,Support : Accès lent. Dossier 18
+P019,2026-12-02,Commande : Test effectué. Dossier 19
+P020,2026-12-02,Paiement : Avis décevant. Dossier 20
+P021,2026-12-02,Application : Suivi efficace. Dossier 21
+P022,2026-12-02,Notifications : Consultation du site. Dossier 22
+P023,2026-12-03,Compte : Service rapide. Dossier 23
+P024,2026-12-03,Catalogue : Je ne suis pas satisfait. Dossier 24
+P025,2026-12-03,Livraison : Mise à jour prévue. Dossier 25
+P026,2026-12-03,Support : Jamais content. Dossier 26
+P027,2026-12-03,Commande : Excellent. Dossier 27
+P028,2026-12-03,Paiement : Pas mauvais. Dossier 28
+P029,2026-12-03,Application : Accès lent. Dossier 29
+P030,2026-12-03,Notifications : Test effectué. Dossier 30
+P031,2026-12-03,Compte : Avis décevant. Dossier 31
+P032,2026-12-03,Catalogue : Suivi efficace. Dossier 32
+P033,2026-12-03,Livraison : Consultation du site. Dossier 33
+P034,2026-12-04,Support : Service rapide. Dossier 34
+P035,2026-12-04,Commande : Je ne suis pas satisfait. Dossier 35
+P036,2026-12-04,Paiement : Mise à jour prévue. Dossier 36
+P037,2026-12-04,Application : Jamais content. Dossier 37
+P038,2026-12-04,Notifications : Excellent. Dossier 38
+P039,2026-12-04,Compte : Pas mauvais. Dossier 39
+P040,2026-12-04,Catalogue : Accès lent. Dossier 40
+P041,2026-12-04,Livraison : Test effectué. Dossier 41
+P042,2026-12-04,Support : Avis décevant. Dossier 42
+P043,2026-12-04,Commande : Suivi efficace. Dossier 43
+P044,2026-12-04,Paiement : Consultation du site. Dossier 44
+P045,2026-12-05,Application : Service rapide. Dossier 45
+P046,2026-12-05,Notifications : Je ne suis pas satisfait. Dossier 46
+P047,2026-12-05,Compte : Mise à jour prévue. Dossier 47
+P048,2026-12-05,Catalogue : Jamais content. Dossier 48
+P049,2026-12-05,Livraison : Excellent. Dossier 49
+P050,2026-12-05,Support : Pas mauvais. Dossier 50
+P051,2026-12-05,Commande : Accès lent. Dossier 51
+P052,2026-12-05,Paiement : Test effectué. Dossier 52
+P053,2026-12-05,Application : Avis décevant. Dossier 53
+P054,2026-12-05,Notifications : Suivi efficace. Dossier 54
+P055,2026-12-05,Compte : Consultation du site. Dossier 55
+P056,2026-12-06,Catalogue : Service rapide. Dossier 56
+P057,2026-12-06,Livraison : Je ne suis pas satisfait. Dossier 57
+P058,2026-12-06,Support : Mise à jour prévue. Dossier 58
+P059,2026-12-06,Commande : Jamais content. Dossier 59
+P060,2026-12-06,Paiement : Excellent. Dossier 60
+P061,2026-12-06,Application : Pas mauvais. Dossier 61
+P062,2026-12-06,Notifications : Accès lent. Dossier 62
+P063,2026-12-06,Compte : Test effectué. Dossier 63
+P064,2026-12-06,Catalogue : Avis décevant. Dossier 64
+P065,2026-12-06,Livraison : Suivi efficace. Dossier 65
+P066,2026-12-06,Support : Consultation du site. Dossier 66
+P067,2026-12-07,Commande : Service rapide. Dossier 67
+P068,2026-12-07,Paiement : Je ne suis pas satisfait. Dossier 68
+P069,2026-12-07,Application : Mise à jour prévue. Dossier 69
+P070,2026-12-07,Notifications : Jamais content. Dossier 70
+P071,2026-12-07,Compte : Excellent. Dossier 71
+P072,2026-12-07,Catalogue : Pas mauvais. Dossier 72
+P073,2026-12-07,Livraison : Accès lent. Dossier 73
+P074,2026-12-07,Support : Test effectué. Dossier 74
+P075,2026-12-07,Commande : Avis décevant. Dossier 75
+P076,2026-12-07,Paiement : Suivi efficace. Dossier 76
+P077,2026-12-07,Application : Consultation du site. Dossier 77
+P078,2026-12-08,Robotique : Service rapide. Dossier 78
+P079,2026-12-08,Robotique : Je ne suis pas satisfait. Dossier 79
+P080,2026-12-08,Robotique : Mise à jour prévue. Dossier 80
+P081,2026-12-08,Livraison : Jamais content. Dossier 81
+P082,2026-12-08,Support : Excellent. Dossier 82
+P083,2026-12-08,Commande : Pas mauvais. Dossier 83
+P084,2026-12-08,Paiement : Accès lent. Dossier 84
+P085,2026-12-08,Application : Test effectué. Dossier 85
+P086,2026-12-08,Notifications : Avis décevant. Dossier 86
+P087,2026-12-08,Compte : Suivi efficace. Dossier 87
+P088,2026-12-08,Catalogue : Consultation du site. Dossier 88
+P089,2026-12-09,Robotique : Service rapide. Dossier 89
+P090,2026-12-09,Robotique : Je ne suis pas satisfait. Dossier 90
+P091,2026-12-09,Robotique : Mise à jour prévue. Dossier 91
+P092,2026-12-09,Paiement : Jamais content. Dossier 92
+P093,2026-12-09,Application : Excellent. Dossier 93
+P094,2026-12-09,Notifications : Pas mauvais. Dossier 94
+P095,2026-12-09,Compte : Accès lent. Dossier 95
+P096,2026-12-09,Catalogue : Test effectué. Dossier 96
+P097,2026-12-09,Livraison : Avis décevant. Dossier 97
+P098,2026-12-09,Support : Suivi efficace. Dossier 98
+P099,2026-12-09,Commande : Consultation du site. Dossier 99
+P100,2026-12-10,Robotique : Service rapide. Dossier 100
+P101,2026-12-10,Robotique : Je ne suis pas satisfait. Dossier 101
+P102,2026-12-10,Robotique : Mise à jour prévue. Dossier 102
+P103,2026-12-10,Compte : Jamais content. Dossier 103
+P104,2026-12-10,Catalogue : Excellent. Dossier 104
+P105,2026-12-10,Livraison : Pas mauvais. Dossier 105
+P106,2026-12-10,Support : Accès lent. Dossier 106
+P107,2026-12-10,Commande : Test effectué. Dossier 107
+P108,2026-12-10,Paiement : Avis décevant. Dossier 108
+P109,2026-12-10,Application : Suivi efficace. Dossier 109
+P110,2026-12-10,Notifications : Consultation du site. Dossier 110
+P111,2026-12-11,Robotique : Service rapide. Dossier 111
+P112,2026-12-11,Robotique : Je ne suis pas satisfait. Dossier 112
+P113,2026-12-11,Robotique : Mise à jour prévue. Dossier 113
+P114,2026-12-11,Support : Jamais content. Dossier 114
+P115,2026-12-11,Commande : Excellent. Dossier 115
+P116,2026-12-11,Paiement : Pas mauvais. Dossier 116
+P117,2026-12-11,Application : Accès lent. Dossier 117
+P118,2026-12-11,Notifications : Test effectué. Dossier 118
+P119,2026-12-11,Compte : Avis décevant. Dossier 119
+P120,2026-12-11,Catalogue : Suivi efficace. Dossier 120
+P121,2026-12-11,Livraison : Consultation du site. Dossier 121
+P122,2026-12-12,Robotique : Service rapide. Dossier 122
+P123,2026-12-12,Robotique : Je ne suis pas satisfait. Dossier 123
+P124,2026-12-12,Robotique : Mise à jour prévue. Dossier 124
+P125,2026-12-12,Application : Jamais content. Dossier 125
+P126,2026-12-12,Notifications : Excellent. Dossier 126
+P127,2026-12-12,Compte : Pas mauvais. Dossier 127
+P128,2026-12-12,Catalogue : Accès lent. Dossier 128
+P129,2026-12-12,Livraison : Test effectué. Dossier 129
+P130,2026-12-12,Support : Avis décevant. Dossier 130
+P131,2026-12-12,Commande : Suivi efficace. Dossier 131
+P132,2026-12-12,Paiement : Consultation du site. Dossier 132
+P133,2026-12-13,Robotique : Service rapide. Dossier 133
+P134,2026-12-13,Robotique : Je ne suis pas satisfait. Dossier 134
+P135,2026-12-13,Robotique : Mise à jour prévue. Dossier 135
+P136,2026-12-13,Catalogue : Jamais content. Dossier 136
+P137,2026-12-13,Livraison : Excellent. Dossier 137
+P138,2026-12-13,Support : Pas mauvais. Dossier 138
+P139,2026-12-13,Commande : Accès lent. Dossier 139
+P140,2026-12-13,Paiement : Test effectué. Dossier 140
+P141,2026-12-13,Application : Avis décevant. Dossier 141
+P142,2026-12-13,Notifications : Suivi efficace. Dossier 142
+P143,2026-12-13,Compte : Consultation du site. Dossier 143
+P144,2026-12-14,Robotique : Service rapide. Dossier 144
+P145,2026-12-14,Robotique : Je ne suis pas satisfait. Dossier 145
+P146,2026-12-14,Robotique : Mise à jour prévue. Dossier 146
+P147,2026-12-14,Commande : Jamais content. Dossier 147
+P148,2026-12-14,Paiement : Excellent. Dossier 148
+P149,2026-12-14,Application : Pas mauvais. Dossier 149
+P150,2026-12-14,Notifications : Accès lent. Dossier 150
+P151,2026-12-14,Compte : Test effectué. Dossier 151
+P152,2026-12-14,Catalogue : Avis décevant. Dossier 152
+P153,2026-12-14,Livraison : Suivi efficace. Dossier 153
+P154,2026-12-14,Support : Consultation du site. Dossier 154
+P001,2026-12-01,Doublon
+X,2026-02-30,Erreur
+Y,2026-12-02, 
