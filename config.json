@@ -1,0 +1,21 @@
+{
+    "application": {
+        "name": "SocialPulse",
+        "version": "1.0.0",
+        "language": "fr"
+    },
+    "paths": {
+        "publications": "data/publications.csv",
+        "positive_lexicon": "data/positifs.txt",
+        "negative_lexicon": "data/negatifs.txt",
+        "exports": "exports/"
+    },
+    "analysis": {
+        "trend_threshold_percent": 50,
+        "period_days": 7
+    },
+    "csv": {
+        "encoding": "utf-8",
+        "separator": ","
+    }
+}
