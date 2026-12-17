@@ -1,0 +1,30 @@
+# Environnement virtuel
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Variables confidentielles
+.env
+.streamlit/secrets.toml
+
+# Visual Studio Code
+.vscode/
+
+# Tests
+.pytest_cache/
+.coverage
+
+# Fichiers générés
+exports/*
+!exports/.gitkeep
+
+# Fichiers temporaires
+*.log
+*.tmp
+
+# Système
+Thumbs.db
+.DS_Store
