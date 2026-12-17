@@ -5,20 +5,13 @@ from pathlib import Path
 
 
 def importer_publications(chemin_fichier):
-    """
-    Importe un fichier CSV et vérifie les publications.
-
-    Retourne :
-    - publications_valides : liste des publications correctes
-    - rejets : liste des lignes rejetées avec leur numéro et leur motif
-    """
+    """Importe et valide les publications d'un fichier CSV."""
 
     publications_valides = []
     rejets = []
 
     chemin = Path(chemin_fichier)
 
-    # 1. Vérifier si le fichier existe
     if not chemin.exists():
         rejets.append({
             "ligne": 0,
@@ -27,7 +20,6 @@ def importer_publications(chemin_fichier):
         })
         return publications_valides, rejets
 
-    # 2. Vérifier si le fichier est vide
     if chemin.stat().st_size == 0:
         rejets.append({
             "ligne": 0,
@@ -45,13 +37,9 @@ def importer_publications(chemin_fichier):
         ) as fichier:
 
             lecteur = csv.reader(fichier, delimiter=",")
-
-            # 3. Vérifier l'en-tête
             entete = next(lecteur, None)
 
-            entete_attendue = ["id", "date", "texte"]
-
-            if entete != entete_attendue:
+            if entete != ["id", "date", "texte"]:
                 rejets.append({
                     "ligne": 1,
                     "id": "",
@@ -59,16 +47,13 @@ def importer_publications(chemin_fichier):
                 })
                 return publications_valides, rejets
 
-            # 4. Parcourir les publications
             for numero_ligne, ligne in enumerate(lecteur, start=2):
 
-                # Ignorer les lignes complètement vides
                 if not ligne:
                     continue
 
                 identifiant = ligne[0].strip() if len(ligne) > 0 else ""
 
-                # Vérifier le nombre de colonnes
                 if len(ligne) != 3:
                     rejets.append({
                         "ligne": numero_ligne,
@@ -81,7 +66,6 @@ def importer_publications(chemin_fichier):
                 date_publication = ligne[1].strip()
                 texte = ligne[2].strip()
 
-                # Vérifier l'identifiant
                 if identifiant == "":
                     rejets.append({
                         "ligne": numero_ligne,
@@ -90,7 +74,6 @@ def importer_publications(chemin_fichier):
                     })
                     continue
 
-                # Vérifier la date
                 try:
                     date_valide = datetime.strptime(
                         date_publication,
@@ -108,7 +91,6 @@ def importer_publications(chemin_fichier):
                     })
                     continue
 
-                # Vérifier le texte
                 if texte == "":
                     rejets.append({
                         "ligne": numero_ligne,
@@ -117,8 +99,8 @@ def importer_publications(chemin_fichier):
                     })
                     continue
 
-                # 5. Ajouter la publication valide
                 publication = {
+                    "ligne": numero_ligne,
                     "id": identifiant,
                     "date": date_publication,
                     "texte": texte
@@ -136,7 +118,6 @@ def importer_publications(chemin_fichier):
     return publications_valides, rejets
 
 
-# Test rapide du module
 if __name__ == "__main__":
 
     fichier = Path(__file__).resolve().parent.parent / "data" / "publications.csv"
@@ -148,7 +129,7 @@ if __name__ == "__main__":
     print(f"Lignes rejetées : {len(rejets)}")
 
     if rejets:
-        print("\nDétail des rejets :")
+        print("\nDétail des rejets:")
 
         for rejet in rejets:
             print(

@@ -4,15 +4,7 @@ from pathlib import Path
 
 
 def nettoyer_publications(publications_valides, rejets_importation=None):
-    """
-    Supprime les publications ayant un identifiant déjà utilisé.
-
-    Conserve la première publication de chaque identifiant.
-
-    Retourne :
-    - publications_uniques
-    - tous_les_rejets
-    """
+    """Supprime les doublons et rassemble tous les rejets."""
 
     if rejets_importation is None:
         rejets_importation = []
@@ -32,7 +24,6 @@ def nettoyer_publications(publications_valides, rejets_importation=None):
                 "id": identifiant,
                 "motif": "Identifiant dupliqué"
             })
-
             continue
 
         identifiants_vus.add(identifiant)
@@ -42,13 +33,9 @@ def nettoyer_publications(publications_valides, rejets_importation=None):
 
 
 def exporter_rejets(rejets, chemin="exports/rejets.csv"):
-    """
-    Exporte tous les rejets dans un fichier CSV.
-    """
+    """Exporte les rejets dans un fichier CSV."""
 
     chemin = Path(chemin)
-
-    # Créer le dossier si nécessaire
     chemin.parent.mkdir(parents=True, exist_ok=True)
 
     with open(
@@ -77,12 +64,15 @@ def exporter_rejets(rejets, chemin="exports/rejets.csv"):
     return chemin
 
 
-# Test du module
 if __name__ == "__main__":
 
-    from importation import importer_publications
+    try:
+        from .importation import importer_publications
+    except ImportError:
+        from importation import importer_publications
 
-    fichier = Path(__file__).resolve().parent.parent / "data" / "publications.csv"
+    dossier_projet = Path(__file__).resolve().parent.parent
+    fichier = dossier_projet / "data" / "publications.csv"
 
     publications, rejets_importation = importer_publications(fichier)
 
@@ -91,7 +81,10 @@ if __name__ == "__main__":
         rejets_importation
     )
 
-    chemin_rejets = exporter_rejets(tous_les_rejets)
+    chemin_rejets = exporter_rejets(
+        tous_les_rejets,
+        dossier_projet / "exports" / "rejets.csv"
+    )
 
     print("===== SOCIALPULSE : NETTOYAGE =====")
     print(f"Publications importées : {len(publications)}")
@@ -99,16 +92,37 @@ if __name__ == "__main__":
     print(f"Nombre de rejets : {len(tous_les_rejets)}")
     print(f"Fichier des rejets : {chemin_rejets}")
 
-    # Vérification avec un doublon artificiel
+    # Test avec un doublon artificiel
     test = [
-        {"id": "TEST01", "date": "2026-12-01", "texte": "Première publication"},
-        {"id": "TEST01", "date": "2026-12-02", "texte": "Publication dupliquée"},
-        {"id": "TEST02", "date": "2026-12-03", "texte": "Autre publication"}
+        {
+            "ligne": 2,
+            "id": "TEST01",
+            "date": "2026-12-01",
+            "texte": "Première publication"
+        },
+        {
+            "ligne": 3,
+            "id": "TEST01",
+            "date": "2026-12-02",
+            "texte": "Publication dupliquée"
+        },
+        {
+            "ligne": 4,
+            "id": "TEST02",
+            "date": "2026-12-03",
+            "texte": "Autre publication"
+        }
     ]
 
     resultat, rejets_test = nettoyer_publications(test)
+
+    chemin_test = exporter_rejets(
+        rejets_test,
+        dossier_projet / "exports" / "rejets_test.csv"
+    )
 
     print("\n===== TEST DES DOUBLONS =====")
     print(f"Publications conservées : {len(resultat)}")
     print(f"Rejets détectés : {len(rejets_test)}")
     print(f"Premier texte conservé : {resultat[0]['texte']}")
+    print(f"Rapport de test : {chemin_test}")
