@@ -4,15 +4,26 @@ from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
-import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
 from src.bilan import analyser, bilan, exporter, filtrer, lexique, lire_csv, rapport
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="SocialPulse", page_icon="📊", layout="wide")
-st.title("SocialPulse")
-st.caption("OBSERVATOIRE DES PUBLICATIONS   /   ENSET MOHAMMEDIA")
+st.markdown("""
+<style>
+.block-container {padding-top:3.8rem; max-width:1450px}
+[data-testid="stMetric"] {background:rgba(112,138,192,.06);border-radius:15px;
+padding:14px 18px;border-top:3px solid #7189ff}
+.st-key-positif [data-testid="stMetric"] {border-top-color:#14b89a}
+.st-key-neutre [data-testid="stMetric"] {border-top-color:#91a3c2}
+.st-key-negatif [data-testid="stMetric"] {border-top-color:#ef715f}
+[data-testid="stMetricValue"] {font-variant-numeric:tabular-nums}
+</style>
+""", unsafe_allow_html=True)
 st.sidebar.title("SocialPulse")
+st.sidebar.caption("ENSET Mohammedia · Analyse des publications")
+st.title("SocialPulse")
 try:
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8-sig"))
     chemins = cfg["paths"]
@@ -45,11 +56,11 @@ except (OSError, csv.Error, ValueError, KeyError, TypeError, ImportError) as exc
     st.error(f"Chargement impossible. Vérifie la source et les fichiers. {exc}")
     st.stop()
 
-st.sidebar.caption(f"Lexiques • {pos.parent.name} / {neg.parent.name}")
+st.sidebar.caption("Lexiques du projet" if pos == projet[1] else "Lexiques de démonstration")
 st.sidebar.caption("Analyse • " + ("src/sentiment.py" if moteur else "lexiques locaux"))
 st.sidebar.caption("Sofia Hassani Idrissi · Rim Matroufi")
 if source == "Démonstration":
-    st.info("Données fictives de démonstration · Les fichiers du projet restent inchangés.")
+    st.caption("DÉMONSTRATION  /  Données fictives")
 with st.expander(f"Qualité des données  ·  {len(lignes)} retenues  /  {len(rejets)} rejetées"):
     if rejets:
         st.dataframe(rejets, hide_index=True)
@@ -75,36 +86,50 @@ selection = filtrer(lignes, debut.isoformat(), fin.isoformat(), mot)
 if not selection:
     st.info("Aucun résultat. Modifie les dates ou le mot-clé.")
     st.stop()
-st.subheader(f"Du {debut:%d/%m/%Y} au {fin:%d/%m/%Y}")
+st.markdown(f"**Du {debut:%d/%m/%Y} au {fin:%d/%m/%Y}**")
 compte = Counter(p["sentiment"] for p in selection)
 categories = ["positif", "neutre", "négatif"]
-couleurs = ["#0D9488", "#8495B5", "#E66352"]
+couleurs = ["#14B89A", "#91A3C2", "#EF715F"]
 colonnes = st.columns(4)
-colonnes[0].metric("Publications", len(selection))
+colonnes[0].metric("Publications", len(selection), border=True)
 for col, cat in zip(colonnes[1:], categories):
-    col.metric(cat.capitalize(), compte[cat])
+    part = f"{100*compte[cat]/len(selection):.1f}".replace(".", ",")
+    with col.container(key=cat.replace("é", "e")):
+        st.metric(f"{cat.capitalize()} · {part} %", compte[cat], border=True)
+
 vue, tendances, textes, mail = st.tabs(["Vue d’ensemble", "Tendances", "Publications", "Rapport hebdomadaire"])
 duree = (fin - debut).days + 1
 with vue:
-    volumes = Counter(p["date"] for p in selection)
-    calendrier = sorted(d for d in dates if debut <= d <= fin)
+    calendrier = [d for d in dates if debut <= d <= fin]
     if len(calendrier) < duree:
         st.caption("Seuls les jours présents dans le fichier source sont représentés.")
+    volumes = Counter((p["date"], p["sentiment"]) for p in selection)
     gauche, droite = st.columns([3, 2])
-    fig = px.bar(x=calendrier, y=[volumes[d.isoformat()] for d in calendrier],
-                 labels={"x": "Date", "y": "Publications (nombre)"},
-                 title="Volume quotidien", color_discrete_sequence=["#5875DF"])
-    fig.update_layout(height=355)
-    gauche.plotly_chart(fig, width="stretch")
-    anneau = px.pie(names=categories, values=[compte[c] for c in categories], hole=.62,
-                    title="Sentiments (%)", color=categories,
-                    color_discrete_map=dict(zip(categories, couleurs)))
-    anneau.update_traces(textinfo="percent", sort=False)
-    anneau.update_layout(height=355, legend_orientation="h")
-    droite.plotly_chart(anneau, width="stretch")
+    mois = "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split()
+    libelles = [f"{d.day} {mois[d.month-1]}" + (f" {d.year}" if debut.year != fin.year else "") for d in calendrier]
+    style = dict(height=325, margin=dict(t=15,b=20,l=10,r=10),
+                 legend=dict(orientation="h", x=.5, xanchor="center", y=-.24))
+    with gauche.container(border=True):
+        st.markdown("**Publications par jour**")
+        pourcent = st.toggle("Afficher en pourcentage")
+        fig = go.Figure()
+        for cat, couleur in zip(categories, couleurs):
+            valeurs = [volumes[d.isoformat(),cat] for d in calendrier]
+            fig.add_bar(name=cat.capitalize(), x=libelles, y=valeurs, marker_color=couleur,
+                        customdata=valeurs, hovertemplate="%{x} · %{customdata} publication(s)<extra>"+cat+"</extra>")
+        fig.update_layout(**style, barmode="stack", bargap=.32, barnorm="percent" if pourcent else "")
+        fig.update_yaxes(title="Part (%)" if pourcent else "Publications (nombre)", rangemode="tozero")
+        fig.update_xaxes(type="category", tickmode="array", tickvals=libelles[::max(1,(len(libelles)+6)//7)])
+        st.plotly_chart(fig, width="stretch", config={"displayModeBar":False})
+    with droite.container(border=True):
+        st.markdown("**Sentiments (%)**")
+        st.caption("Part de chaque sentiment dans la sélection")
+        anneau = go.Figure(go.Pie(labels=[c.capitalize() for c in categories],
+            values=[compte[c] for c in categories], hole=.64, marker_colors=couleurs,
+            textinfo="percent", sort=False, hovertemplate="%{label} · %{value} (%{percent})<extra></extra>"))
+        anneau.update_layout(**style, annotations=[dict(text=f"<b>{len(selection)}</b>",showarrow=False,font_size=26)])
+        st.plotly_chart(anneau, width="stretch", config={"displayModeBar":False})
     st.caption("Chaque mot du lexique vaut +1 ou −1. « Pas » et « jamais » inversent le prochain mot reconnu. Le sarcasme peut fausser le score.")
-
-
 def couverture(n):
     return sum(fin - timedelta(days=2*n-1) <= d <= fin for d in dates) == 2*n
 
@@ -118,6 +143,14 @@ with tendances:
         if stats:
             r = stats[0]
             st.write(f"P1 · {r['debut_1']} — {r['fin_1']}   /   P2 · {r['debut_2']} — {r['fin_2']}")
+            meilleurs = [item for item in stats if item["alerte"]][:3]
+            if meilleurs:
+                st.markdown("**Mots en hausse ou nouveaux**")
+                for col, item in zip(st.columns(len(meilleurs)), meilleurs):
+                    with col.container(border=True):
+                        st.write(item["mot"].capitalize())
+                        variation = "Nouveau" if item["statut"] == "nouveau" else f"+{item['evolution_pct']:.1f} %"
+                        st.write(f"{item['frequence_1']} → {item['frequence_2']} publications · {variation}")
             alertes = st.checkbox("Afficher seulement les alertes")
             visibles = [r for r in stats if not alertes or r["alerte"]]
             if visibles:
