@@ -36,77 +36,7 @@ def importer_publications(chemin_fichier):
             newline=""
         ) as fichier:
 
-            lecteur = csv.reader(fichier, delimiter=",")
-            entete = next(lecteur, None)
-
-            if entete != ["id", "date", "texte"]:
-                rejets.append({
-                    "ligne": 1,
-                    "id": "",
-                    "motif": "En-tête CSV incorrect"
-                })
-                return publications_valides, rejets
-
-            for numero_ligne, ligne in enumerate(lecteur, start=2):
-
-                if not ligne:
-                    continue
-
-                identifiant = ligne[0].strip() if len(ligne) > 0 else ""
-
-                if len(ligne) != 3:
-                    rejets.append({
-                        "ligne": numero_ligne,
-                        "id": identifiant,
-                        "motif": "Nombre de colonnes incorrect"
-                    })
-                    continue
-
-                identifiant = ligne[0].strip()
-                date_publication = ligne[1].strip()
-                texte = ligne[2].strip()
-
-                if identifiant == "":
-                    rejets.append({
-                        "ligne": numero_ligne,
-                        "id": identifiant,
-                        "motif": "Identifiant manquant"
-                    })
-                    continue
-
-                try:
-                    date_valide = datetime.strptime(
-                        date_publication,
-                        "%Y-%m-%d"
-                    )
-
-                    if date_valide.strftime("%Y-%m-%d") != date_publication:
-                        raise ValueError
-
-                except ValueError:
-                    rejets.append({
-                        "ligne": numero_ligne,
-                        "id": identifiant,
-                        "motif": "Date invalide (format AAAA-MM-JJ)"
-                    })
-                    continue
-
-                if texte == "":
-                    rejets.append({
-                        "ligne": numero_ligne,
-                        "id": identifiant,
-                        "motif": "Texte vide"
-                    })
-                    continue
-
-                publication = {
-                    "ligne": numero_ligne,
-                    "id": identifiant,
-                    "date": date_publication,
-                    "texte": texte
-                }
-
-                publications_valides.append(publication)
+            return lire_flux(fichier)
 
     except (OSError, UnicodeError, csv.Error) as erreur:
         rejets.append({
@@ -115,6 +45,71 @@ def importer_publications(chemin_fichier):
             "motif": f"Erreur de lecture : {erreur}"
         })
 
+    return publications_valides, rejets
+
+
+def lire_flux(fichier, separateur=","):
+    """Valide un flux CSV et conserve le numéro physique de fin de chaque ligne."""
+    publications_valides, rejets = [], []
+    lecteur = csv.reader(fichier, delimiter=separateur, strict=True)
+    entete = next(lecteur, None)
+    if entete != ["id", "date", "texte"]:
+        rejets.append({
+            "ligne": 1,
+            "id": "",
+            "motif": "En-tête CSV incorrect"
+        })
+        return publications_valides, rejets
+    for ligne in lecteur:
+        numero_ligne = lecteur.line_num
+        if not ligne:
+            continue
+        identifiant = ligne[0].strip() if len(ligne) > 0 else ""
+        if len(ligne) != 3:
+            rejets.append({
+                "ligne": numero_ligne,
+                "id": identifiant,
+                "motif": "Nombre de colonnes incorrect"
+            })
+            continue
+        identifiant = ligne[0].strip()
+        date_publication = ligne[1].strip()
+        texte = ligne[2].strip()
+        if identifiant == "":
+            rejets.append({
+                "ligne": numero_ligne,
+                "id": identifiant,
+                "motif": "Identifiant manquant"
+            })
+            continue
+        try:
+            date_valide = datetime.strptime(
+                date_publication,
+                "%Y-%m-%d"
+            )
+            if date_valide.strftime("%Y-%m-%d") != date_publication:
+                raise ValueError
+        except ValueError:
+            rejets.append({
+                "ligne": numero_ligne,
+                "id": identifiant,
+                "motif": "Date invalide (format AAAA-MM-JJ)"
+            })
+            continue
+        if texte == "":
+            rejets.append({
+                "ligne": numero_ligne,
+                "id": identifiant,
+                "motif": "Texte vide"
+            })
+            continue
+        publication = {
+            "ligne": numero_ligne,
+            "id": identifiant,
+            "date": date_publication,
+            "texte": texte
+        }
+        publications_valides.append(publication)
     return publications_valides, rejets
 
 

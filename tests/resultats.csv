@@ -5,5 +5,5 @@ Normal,ROBOTIQUE du 8 au 14,21,21,OK
 Limite,P001 répété ligne 156,1 / 156,1 / 156,OK
 Limite,Robotique de 0 à 21,nouveau,nouveau,OK
 Limite,"4 à 6, seuil 50 %",50 / non émergent,50 / non émergent,OK
-Erreur,2026-02-30,Date invalide,Date invalide,OK
+Erreur,2026-02-30,Date invalide (format AAAA-MM-JJ),Date invalide (format AAAA-MM-JJ),OK
 Erreur,Texte blanc,Texte vide,Texte vide,OK

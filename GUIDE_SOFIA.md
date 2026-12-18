@@ -33,8 +33,5 @@ $env:PYTHONPATH = "."
 .\.venv\Scripts\python.exe tests/test_bilan.py
 ```
 
-## Intégration et limites
-
-Le mode Projet utilise les trois chemins de config.json et src/sentiment.py si disponible. L’import et la déduplication dans src/bilan.py sont autonomes afin de conserver les numéros de ligne. Comparer avec les sorties des modules d’import et de nettoyage de Rim avant de finaliser. Le mode Démonstration utilise uniquement demo/. Les fichiers CSV utilisent id,date,texte et des dates AAAA-MM-JJ.
-
-Le filtre recherche une sous-chaîne sans distinction de casse. Les graphiques couvrent toute la sélection. Les tendances comparent les deux dernières périodes complètes de la sélection. Le rapport compare toujours deux semaines. Une date absente du fichier source empêche la comparaison, mais un jour sans résultat après filtrage compte pour zéro. Les lexiques ignorent le sarcasme. Les mots nouveaux très rares peuvent déclencher des alertes. La démo utilise des phrases synthétiques répétées et ne mesure pas la précision sur de vrais messages.
+## Mode Projet
+Revenir à Projet et effacer la recherche. Vérifier 150 publications, dont 29 négatives. Rechercher robotique et observer 14 publications. Les deux jeux passent par les mêmes modules d’importation, de nettoyage et d’analyse. Les résultats changent parce que les données et les lexiques diffèrent.

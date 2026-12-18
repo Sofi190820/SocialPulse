@@ -1,212 +1,43 @@
-
 # SocialPulse
+**Sofia Hassani Idrissi et Rim Matroufi · ENSET Mohammedia · Big Data et Cloud Computing**
 
-## 1. Présentation du projet
+SocialPulse analyse des publications en français à partir de fichiers locaux. Dans le jeu Projet, le mot « robotique » apparaît dans 14 publications du 8 au 14 décembre 2026 et dans aucune la semaine précédente.
 
-SocialPulse est une plateforme développée en Python dans le cadre d'un projet académique à l'ENSET Mohammedia.
-
-Elle a pour objectif de surveiller et d'analyser des publications issues des réseaux sociaux afin d'identifier les sentiments exprimés et de faciliter l'observation des tendances.
-
-L'application utilise une interface Streamlit et des modules Python pour l'importation, la validation, le nettoyage et l'analyse des publications.
-
-## 2. Équipe
-
-- Sofia Hassani Idrissi
-- Rim Matroufi
-
-## 3. Fonctionnalités
-
-### Fonctionnalités implémentées
-
-- Importation des publications depuis un fichier CSV.
-- Vérification de la structure du fichier et des données.
-- Validation des identifiants, des dates et des textes.
-- Détection des lignes invalides avec indication du motif de rejet.
-- Suppression des publications ayant des identifiants en double.
-- Exportation des rejets dans un fichier CSV.
-- Chargement de deux lexiques modifiables : positif et négatif.
-- Calcul du score de sentiment de chaque publication.
-- Classification des publications en trois catégories : positif, négatif et neutre.
-- Prise en compte de la négation avec les mots « pas » et « jamais ».
-
-### Fonctionnalités prévues ou en cours de développement
-
-- Tableau de bord interactif.
-- Filtrage des publications par date et mot-clé.
-- Détection des tendances émergentes.
-- Visualisations graphiques interactives.
-- Génération de rapports hebdomadaires.
-- Exportation des résultats d'analyse.
-
-## 4. Technologies utilisées
-
-- Python
-- Streamlit
-- Pandas
-- Plotly
-- Pytest
-- Git et GitHub
-
-## 5. Architecture du projet
-
-```text
-SocialPulse/
-│
-├── app.py
-├── config.json
-├── requirements.txt
-├── README.md
-│
-├── data/
-│   ├── publications.csv
-│   ├── positifs.txt
-│   └── negatifs.txt
-│
-├── src/
-│   ├── __init__.py
-│   ├── importation.py
-│   ├── nettoyage.py
-│   └── sentiment.py
-│
-├── tests/
-│
-└── exports/
-```
-
-### Description des fichiers
-
-- `app.py` : point d'entrée de l'application Streamlit.
-- `config.json` : paramètres de configuration.
-- `requirements.txt` : dépendances Python.
-- `src/importation.py` : importation et validation des publications CSV.
-- `src/nettoyage.py` : suppression des doublons et journalisation des rejets.
-- `src/sentiment.py` : chargement des lexiques et analyse des sentiments.
-- `data/publications.csv` : publications utilisées pour les analyses.
-- `data/positifs.txt` : lexique des mots positifs.
-- `data/negatifs.txt` : lexique des mots négatifs.
-- `exports/` : fichiers de résultats exportés.
-- `tests/` : tests du projet.
-
-## 6. Format du fichier CSV
-
-Le fichier des publications doit respecter le format suivant :
-
-| Colonne | Description |
-|---|---|
-| `id` | Identifiant de la publication |
-| `date` | Date au format AAAA-MM-JJ |
-| `texte` | Contenu de la publication |
-
-Exemple :
-
-```csv
-id,date,texte
-P001,2026-12-01,Service excellent et rapide
-P002,2026-12-02,Expérience décevante
-P003,2026-12-03,Service correct
-```
-
-Le fichier doit être encodé en UTF-8 et utiliser la virgule comme séparateur.
-
-## 7. Installation sous Windows
-
-### Prérequis
-
-- Python installé.
-- Git installé.
-- Une connexion Internet pour installer les dépendances.
-
-### Étape 1 : Cloner le dépôt
-
-```powershell
-git clone https://github.com/Sofi190820/SocialPulse.git
-cd SocialPulse
-```
-
-### Étape 2 : Créer un environnement virtuel
+## Lancement sous Windows
+Extraire l’archive, ouvrir le dossier contenant app.py dans VS Code puis exécuter dans PowerShell avec Python 3.13 installé.
 
 ```powershell
 python -m venv .venv
-```
-
-### Étape 3 : Installer les dépendances
-
-```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-### Étape 4 : Lancer l'application
-
-```powershell
+.\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-L'application s'ouvre dans le navigateur.
+Ouvrir l’adresse locale affichée dans le terminal. Utiliser Ctrl+C pour arrêter le serveur. Seule l’installation des bibliothèques nécessite Internet.
 
-## 8. Exécution des modules
+## Utilisation
+- Projet charge les fichiers de data/. Démonstration utilise demo/ et inclut des rejets volontaires. Importer un CSV permet de choisir un autre fichier et les lexiques.
+- Le format par défaut est un CSV UTF-8 avec l’en-tête exact `id,date,texte`. Exemple de ligne valide : `P001,2026-12-01,"Service rapide, merci"`. Un identifiant doit être unique. Le premier enregistrement valide est conservé.
+- Ouvrir Qualité des données pour consulter les numéros des lignes rejetées et télécharger leur journal. Les lignes entièrement blanches sont ignorées.
+- Sélectionner les dates incluses et éventuellement un fragment de texte. L’onglet Vue d’ensemble présente le nombre de publications et les parts par sentiment. Le bouton de pourcentage change l’unité du graphique quotidien.
+- Tendances compare les deux dernières périodes complètes de la plage. Le filtre de texte s’applique aux deux périodes. Le seuil est réglable dans la barre latérale. Les dates du fichier source doivent couvrir les deux périodes.
+- Télécharger le bilan dans Tendances et les lignes individuelles dans Publications. Rapport hebdomadaire prépare un message local sur les 7 derniers jours comparés aux 7 précédents, sans envoyer de courriel.
 
-Depuis le dossier principal du projet :
+## Calculs et validation
+Les fichiers positifs.txt et negatifs.txt contiennent un terme par ligne. Le traitement ignore la casse et les doublons, et signale les conflits. Chaque terme reconnu vaut +1 ou −1. « pas » et « jamais » inversent le prochain terme reconnu dans la proposition. Un score nul donne une publication neutre.
 
-### Importation et validation
+Pour un mot, chaque publication compte au plus une fois. La variation vaut 100 × (F2 − F1) / F1. Si F1 vaut zéro, une apparition donne « nouveau » et aucun pourcentage. Une hausse égale au seuil ne déclenche aucune alerte.
 
-```powershell
-python src/importation.py
-```
+| Jeu | Valides | Rejets | Positifs | Neutres | Négatifs | Robotique S1 → S2 |
+|---|---:|---:|---:|---:|---:|---:|
+| Projet | 150 | 0 | 52 | 69 | 29 | 0 → 14 |
+| Démonstration | 154 | 3 | 56 | 42 | 56 | 0 → 21 |
 
-### Nettoyage des publications
+Vérification manuelle du projet : 52 + 69 + 29 = 150. Le mot « qualité » passe de 6 à 10 publications. La hausse vaut 100 × (10 − 6) / 6 ≈ 66,67 %, au-dessus du seuil de 50 %. La deuxième semaine compte 28 + 35 + 10 = 73 publications, contre 77 la première.
 
-```powershell
-python src/nettoyage.py
-```
+Les tests de référence supposent les fichiers d’origine. tests/resultats.csv documente huit scénarios. resultats_projet/ fournit les exports et le rapport. Voir GUIDE_SOFIA.md pour la démonstration.
 
-### Analyse des sentiments
-
-```powershell
-python src/sentiment.py
-```
-
-## 9. Principe de l'analyse des sentiments
-
-L'analyse repose sur deux lexiques :
-
-- Le lexique positif attribue un score de `+1` à chaque mot positif reconnu.
-- Le lexique négatif attribue un score de `-1` à chaque mot négatif reconnu.
-
-La somme des scores détermine la classification :
-
-| Score final | Classification |
-|---|---|
-| Supérieur à 0 | Positif |
-| Inférieur à 0 | Négatif |
-| Égal à 0 | Neutre |
-
-La négation est également prise en compte pour inverser la polarité du prochain mot reconnu dans le lexique.
-
-Exemples :
-
-- « pas satisfait » : score négatif.
-- « pas mauvais » : score positif.
-- « jamais content » : score négatif.
-
-## 10. Configuration
-
-Les paramètres sont définis dans `config.json`.
-
-| Paramètre | Valeur initiale |
-|---|---|
-| Seuil de détection des tendances | 50 % |
-| Durée d'une période d'analyse | 7 jours |
-| Encodage CSV | UTF-8 |
-| Séparateur CSV | Virgule |
-
-## 11. Limites du projet
-
-L'analyse des sentiments repose sur une approche lexicale simple. Elle ne comprend pas encore toutes les subtilités du langage naturel, comme le sarcasme, les expressions complexes ou le contexte.
-
-La gestion de la négation est limitée aux mots « pas » et « jamais ».
-
-Les fonctionnalités de visualisation, de détection des tendances et de génération des rapports restent à intégrer dans l'application.
-
-## 12. État du projet
-
-Projet en cours de développement.
+## Organisation et limites
+- app.py assure la navigation et les graphiques Plotly. config.json contient les chemins du projet, le format CSV, la durée et le seuil.
+- src/importation.py vérifie le CSV. src/nettoyage.py déduplique les lignes. src/sentiment.py gère les lexiques et le score. src/tendances.py calcule les fréquences. src/bilan.py assemble les traitements, filtres et exports.
+- Les données sont synthétiques. Les formulations répétées peuvent influencer les fréquences. L’analyse lexicale ne comprend pas le sarcasme et certaines négations complexes. Les expressions rares peuvent déclencher une alerte. Une journée absente de la source ne permet pas une comparaison complète.

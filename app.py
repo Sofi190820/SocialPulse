@@ -47,17 +47,15 @@ try:
         contenu = fichier.getvalue()
     else:
         contenu = donnees.read_bytes()
-    lignes, rejets = lire_csv(contenu)
-    moteur = None
-    if source == "Projet" and (ROOT / "src/sentiment.py").is_file():
-        from src import sentiment as moteur
-    lignes = analyser(lignes, lexique(pos), lexique(neg), moteur)
-except (OSError, csv.Error, ValueError, KeyError, TypeError, ImportError) as exc:
+    options = cfg["csv"] if source == "Projet" else {}
+    lignes, rejets = lire_csv(contenu, options.get("separator", ","), options.get("encoding", "utf-8"))
+    lignes = analyser(lignes, lexique(pos), lexique(neg))
+except (OSError, csv.Error, ValueError, LookupError, TypeError, ImportError) as exc:
     st.error(f"Chargement impossible. Vérifie la source et les fichiers. {exc}")
     st.stop()
 
 st.sidebar.caption("Lexiques du projet" if pos == projet[1] else "Lexiques de démonstration")
-st.sidebar.caption("Analyse • " + ("src/sentiment.py" if moteur else "lexiques locaux"))
+st.sidebar.caption("Analyse lexicale · français")
 st.sidebar.caption("Sofia Hassani Idrissi · Rim Matroufi")
 if source == "Démonstration":
     st.caption("DÉMONSTRATION  /  Données fictives")

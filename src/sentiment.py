@@ -5,13 +5,15 @@ from pathlib import Path
 
 def charger_lexique(chemin):
     """Charge un lexique depuis un fichier texte."""
-    with open(chemin, "r", encoding="utf-8") as fichier:
+    with open(chemin, "r", encoding="utf-8-sig") as fichier:
         mots = {
             ligne.strip().casefold()
             for ligne in fichier
             if ligne.strip()
         }
 
+    if not mots:
+        raise ValueError(f"Lexique vide : {chemin}")
     return mots
 
 
@@ -76,7 +78,7 @@ def calculer_sentiment(texte, mots_positifs, mots_negatifs):
     if score > 0:
         sentiment = "positif"
     elif score < 0:
-        sentiment = "negatif"
+        sentiment = "négatif"
     else:
         sentiment = "neutre"
 
@@ -133,6 +135,11 @@ if __name__ == "__main__":
 
     publications, rejets = importer_publications(fichier_csv)
 
+    try:
+        from .nettoyage import nettoyer_publications
+    except ImportError:
+        from nettoyage import nettoyer_publications
+    publications, rejets = nettoyer_publications(publications, rejets)
     # Analyser les publications
     resultats = analyser_publications(
         publications,
@@ -143,7 +150,7 @@ if __name__ == "__main__":
     print(f"\nPublications analysées : {len(resultats)}")
 
     # Afficher le nombre de publications par sentiment
-    for categorie in ("positif", "negatif", "neutre"):
+    for categorie in ("positif", "négatif", "neutre"):
         nombre = sum(
             1 for resultat in resultats
             if resultat["sentiment"] == categorie

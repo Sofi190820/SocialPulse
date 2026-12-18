@@ -23,7 +23,7 @@ def cas():
     yield 'Limite','P001 répété ligne 156','1 / 156',f'{sum(p["id"]=="P001" for p in donnees)} / {rejets[0]["ligne"]}'
     yield 'Limite','Robotique de 0 à 21','nouveau',next(r['statut'] for r in stats if r['mot']=='robotique')
     yield 'Limite','4 à 6, seuil 50 %','50 / non émergent','%g / %s' % calculer_evolution(4,6)
-    yield 'Erreur','2026-02-30','Date invalide',rejets[1]['motif']
+    yield 'Erreur','2026-02-30','Date invalide (format AAAA-MM-JJ)',rejets[1]['motif']
     yield 'Erreur','Texte blanc','Texte vide',rejets[2]['motif']
 
 

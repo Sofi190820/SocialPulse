@@ -1,68 +1,27 @@
-"""Calculs locaux et intégration facultative du module de sentiment de Rim."""
+"""Une seule chaîne de traitement pour le projet, la démo et les imports."""
 import csv
 import io
-import re
 from collections import Counter
 from datetime import date, timedelta
-from pathlib import Path
 from .tendances import detecter_tendances, separer_periodes
+from .importation import lire_flux
+from .nettoyage import nettoyer_publications
+from .sentiment import charger_lexique as lexique, calculer_sentiment as noter, analyser_publications
 
 
-def lire_csv(contenu):
-    lecteur = csv.reader(io.StringIO(contenu.decode('utf-8-sig'), newline=''), strict=True)
-    if next(lecteur, None) != ['id', 'date', 'texte']:
-        raise ValueError('Fichier vide ou en-tête incorrect. Format attendu : id,date,texte')
-    lignes, rejets, vus = [], [], set()
-    for ligne in lecteur:
-        ident = ligne[0].strip() if ligne else ''
-        try:
-            if len(ligne) != 3:
-                raise ValueError('Nombre de colonnes incorrect')
-            ident, jour, texte = map(str.strip, ligne)
-            if not ident:
-                raise ValueError('Identifiant absent')
-            try:
-                if date.fromisoformat(jour).isoformat() != jour:
-                    raise ValueError
-            except ValueError:
-                raise ValueError('Date invalide') from None
-            if not texte:
-                raise ValueError('Texte vide')
-            if ident in vus:
-                raise ValueError('Identifiant dupliqué')
-            vus.add(ident)
-            lignes.append(dict(id=ident, date=jour, texte=texte))
-        except ValueError as erreur:
-            rejets.append(dict(ligne=lecteur.line_num, id=ident, motif=str(erreur)))
-    return lignes, rejets
+def lire_csv(contenu, separateur=",", encodage="utf-8"):
+    texte = contenu.decode(encodage).removeprefix("\ufeff")
+    lignes, rejets = lire_flux(io.StringIO(texte, newline=""), separateur)
+    if rejets and rejets[0]["ligne"] == 1:
+        raise ValueError("Fichier vide ou en-tête incorrect. Format attendu : id,date,texte")
+    propres, journal = nettoyer_publications(lignes, rejets)
+    return propres, sorted(journal, key=lambda r: r["ligne"])
 
 
-def lexique(chemin):
-    mots = {m.strip().casefold() for m in Path(chemin).read_text(encoding='utf-8-sig').splitlines() if m.strip()}
-    if not mots:
-        raise ValueError(f'Lexique vide : {chemin}')
-    return mots
-
-
-def noter(texte, positifs, negatifs):
-    score, signe = 0, 1
-    for mot in re.findall(r"[^\W\d_]+|[.,!?;:]", texte.casefold()):
-        if mot in '.,!?;:':
-            signe = 1
-        elif mot in ('pas', 'jamais'):
-            signe = -1
-        elif mot in positifs or mot in negatifs:
-            score += signe * (1 if mot in positifs else -1)
-            signe = 1
-    return dict(score=score, sentiment='positif' if score > 0 else 'négatif' if score < 0 else 'neutre')
-
-
-def analyser(lignes, pos, neg, module=None):
+def analyser(lignes, pos, neg):
     if pos & neg:
-        raise ValueError('Mots communs aux lexiques : ' + ', '.join(sorted(pos & neg)))
-    if module:
-        return module.analyser_publications(lignes, pos, neg)
-    return [dict(p, **noter(p['texte'], pos, neg)) for p in lignes]
+        raise ValueError("Mots communs aux lexiques : " + ", ".join(sorted(pos & neg)))
+    return analyser_publications(lignes, pos, neg)
 
 
 def filtrer(lignes, debut, fin, mot=''):

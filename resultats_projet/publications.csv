@@ -1,0 +1,151 @@
+﻿ligne,id,date,texte,score,sentiment
+2,P001,2026-12-01,"Je ne suis pas satisfait du service, la réponse a été beaucoup trop lente. Je partage cet avis après mon utilisation. Référence de publication 001.",-2,négatif
+3,P002,2026-12-02,"Super expérience avec cette application, tout fonctionne parfaitement. C'est mon retour personnel aujourd'hui. Référence de publication 002.",1,positif
+4,P003,2026-12-03,"La livraison est arrivée à l'heure, franchement excellent service. J'en parle après avoir testé le service. Référence de publication 003.",1,positif
+5,P004,2026-12-04,"Très bonne qualité, je recommande vivement ce produit. Mon commentaire concerne mon expérience récente. Référence de publication 004.",3,positif
+6,P005,2026-12-05,J'ai consulté les horaires et les informations sur le site. Je publie cette observation pour la communauté. Référence de publication 005.,0,neutre
+7,P006,2026-12-06,"Cette application plante souvent, c'est vraiment frustrant. Je partage cet avis après mon utilisation. Référence de publication 006.",-1,négatif
+8,P007,2026-12-07,Une notification a été envoyée après la mise à jour. C'est mon retour personnel aujourd'hui. Référence de publication 007.,0,neutre
+9,P008,2026-12-08,"Une expérience agréable du début à la fin, bravo à l'équipe. J'en parle après avoir testé le service. Référence de publication 008.",2,positif
+10,P009,2026-12-09,"Aucune amélioration depuis la dernière mise à jour, quelle déception. Mon commentaire concerne mon expérience récente. Référence de publication 009.",-1,négatif
+11,P010,2026-12-10,"Excellent rapport qualité-prix, je suis totalement satisfait. Je publie cette observation pour la communauté. Référence de publication 010.",3,positif
+12,P011,2026-12-11,Je découvre un projet de robotique appliqué aux services numériques. Je partage cet avis après mon utilisation. Référence de publication 011.,0,neutre
+13,P012,2026-12-12,"Une expérience compliquée, je ne recommande pas ce service. C'est mon retour personnel aujourd'hui. Référence de publication 012.",1,positif
+14,P013,2026-12-13,"Je suis très satisfait du service client, réponse rapide et équipe adorable. J'en parle après avoir testé le service. Référence de publication 013.",2,positif
+15,P014,2026-12-14,"Super expérience avec cette application, tout fonctionne parfaitement. Mon commentaire concerne mon expérience récente. Référence de publication 014.",1,positif
+16,P015,2026-12-01,La livraison est arrivée en retard et le colis était abîmé. Je publie cette observation pour la communauté. Référence de publication 015.,-2,négatif
+17,P016,2026-12-02,"Le produit est décevant, la qualité ne correspond pas à la description. Je partage cet avis après mon utilisation. Référence de publication 016.",0,neutre
+18,P017,2026-12-03,L'équipe a été professionnelle et vraiment à l'écoute. C'est mon retour personnel aujourd'hui. Référence de publication 017.,1,positif
+19,P018,2026-12-04,"Cette application plante souvent, c'est vraiment frustrant. J'en parle après avoir testé le service. Référence de publication 018.",-1,négatif
+20,P019,2026-12-05,Une notification a été envoyée après la mise à jour. Mon commentaire concerne mon expérience récente. Référence de publication 019.,0,neutre
+21,P020,2026-12-06,"Une expérience agréable du début à la fin, bravo à l'équipe. Je publie cette observation pour la communauté. Référence de publication 020.",2,positif
+22,P021,2026-12-07,Je teste cette plateforme et je publierai un avis plus tard. Je partage cet avis après mon utilisation. Référence de publication 021.,0,neutre
+23,P022,2026-12-08,"La commande est incomplète, je suis très mécontent. C'est mon retour personnel aujourd'hui. Référence de publication 022.",-2,négatif
+24,P023,2026-12-09,"Merci pour votre aide, le problème a été réglé efficacement. J'en parle après avoir testé le service. Référence de publication 023.",0,neutre
+25,P024,2026-12-10,"Application pratique et interface claire, très bonne découverte. Mon commentaire concerne mon expérience récente. Référence de publication 024.",2,positif
+26,P025,2026-12-11,J'ai commandé un accessoire hier et je partage mon retour demain. Je publie cette observation pour la communauté. Référence de publication 025.,0,neutre
+27,P026,2026-12-12,Notre club prépare une démonstration de robotique pour les visiteurs. Je partage cet avis après mon utilisation. Référence de publication 026.,0,neutre
+28,P027,2026-12-13,"La livraison est arrivée à l'heure, franchement excellent service. C'est mon retour personnel aujourd'hui. Référence de publication 027.",1,positif
+29,P028,2026-12-14,"Très bonne qualité, je recommande vivement ce produit. J'en parle après avoir testé le service. Référence de publication 028.",3,positif
+30,P029,2026-12-01,J'ai consulté les horaires et les informations sur le site. Mon commentaire concerne mon expérience récente. Référence de publication 029.,0,neutre
+31,P030,2026-12-02,"Cette application plante souvent, c'est vraiment frustrant. Je publie cette observation pour la communauté. Référence de publication 030.",-1,négatif
+32,P031,2026-12-03,Une notification a été envoyée après la mise à jour. Je partage cet avis après mon utilisation. Référence de publication 031.,0,neutre
+33,P032,2026-12-04,Le magasin propose également un retrait sur place. C'est mon retour personnel aujourd'hui. Référence de publication 032.,0,neutre
+34,P033,2026-12-05,"Aucune amélioration depuis la dernière mise à jour, quelle déception. J'en parle après avoir testé le service. Référence de publication 033.",-1,négatif
+35,P034,2026-12-06,Le formulaire demande une adresse e-mail et un numéro de commande. Mon commentaire concerne mon expérience récente. Référence de publication 034.,0,neutre
+36,P035,2026-12-07,"Merci pour votre aide, le problème a été réglé efficacement. Je publie cette observation pour la communauté. Référence de publication 035.",0,neutre
+37,P036,2026-12-08,Le sujet de robotique a suscité plusieurs questions pendant la séance. Je partage cet avis après mon utilisation. Référence de publication 036.,0,neutre
+38,P037,2026-12-09,J'ai commandé un accessoire hier et je partage mon retour demain. C'est mon retour personnel aujourd'hui. Référence de publication 037.,0,neutre
+39,P038,2026-12-10,"Très mauvaise expérience, mon problème n'a toujours pas été résolu. J'en parle après avoir testé le service. Référence de publication 038.",-2,négatif
+40,P039,2026-12-11,Une nouvelle version de l'application est annoncée cette semaine. Mon commentaire concerne mon expérience récente. Référence de publication 039.,0,neutre
+41,P040,2026-12-12,"Le produit est décevant, la qualité ne correspond pas à la description. Je publie cette observation pour la communauté. Référence de publication 040.",0,neutre
+42,P041,2026-12-13,Je lis un article sur les usages de la robotique dans l'industrie. Je partage cet avis après mon utilisation. Référence de publication 041.,0,neutre
+43,P042,2026-12-14,"J'adore cette nouvelle fonctionnalité, elle me fait gagner du temps. C'est mon retour personnel aujourd'hui. Référence de publication 042.",1,positif
+44,P043,2026-12-01,"Commande reçue rapidement, emballage impeccable et produit conforme. J'en parle après avoir testé le service. Référence de publication 043.",1,positif
+45,P044,2026-12-02,"Une expérience agréable du début à la fin, bravo à l'équipe. Mon commentaire concerne mon expérience récente. Référence de publication 044.",2,positif
+46,P045,2026-12-03,Le site est simple à utiliser et la navigation est fluide. Je publie cette observation pour la communauté. Référence de publication 045.,1,positif
+47,P046,2026-12-04,"Excellent rapport qualité-prix, je suis totalement satisfait. Je partage cet avis après mon utilisation. Référence de publication 046.",3,positif
+48,P047,2026-12-05,"Merci pour votre aide, le problème a été réglé efficacement. C'est mon retour personnel aujourd'hui. Référence de publication 047.",0,neutre
+49,P048,2026-12-06,"Application pratique et interface claire, très bonne découverte. J'en parle après avoir testé le service. Référence de publication 048.",2,positif
+50,P049,2026-12-07,"Je ne suis pas satisfait du service, la réponse a été beaucoup trop lente. Mon commentaire concerne mon expérience récente. Référence de publication 049.",-2,négatif
+51,P050,2026-12-08,"Super expérience avec cette application, tout fonctionne parfaitement. Je publie cette observation pour la communauté. Référence de publication 050.",1,positif
+52,P051,2026-12-09,La robotique attire beaucoup d'étudiants lors du salon technologique. Je partage cet avis après mon utilisation. Référence de publication 051.,0,neutre
+53,P052,2026-12-10,"Très bonne qualité, je recommande vivement ce produit. C'est mon retour personnel aujourd'hui. Référence de publication 052.",3,positif
+54,P053,2026-12-11,L'équipe a été professionnelle et vraiment à l'écoute. J'en parle après avoir testé le service. Référence de publication 053.,1,positif
+55,P054,2026-12-12,Le produit existe en plusieurs tailles et couleurs. Mon commentaire concerne mon expérience récente. Référence de publication 054.,0,neutre
+56,P055,2026-12-13,"Je regrette cet achat, le rapport qualité-prix est mauvais. Je publie cette observation pour la communauté. Référence de publication 055.",-1,négatif
+57,P056,2026-12-14,Un atelier de robotique est organisé dans notre école cette semaine. Je partage cet avis après mon utilisation. Référence de publication 056.,0,neutre
+58,P057,2026-12-01,Le site est simple à utiliser et la navigation est fluide. C'est mon retour personnel aujourd'hui. Référence de publication 057.,1,positif
+59,P058,2026-12-02,Le formulaire demande une adresse e-mail et un numéro de commande. J'en parle après avoir testé le service. Référence de publication 058.,0,neutre
+60,P059,2026-12-03,"Merci pour votre aide, le problème a été réglé efficacement. Mon commentaire concerne mon expérience récente. Référence de publication 059.",0,neutre
+61,P060,2026-12-04,"Application pratique et interface claire, très bonne découverte. Je publie cette observation pour la communauté. Référence de publication 060.",2,positif
+62,P061,2026-12-05,J'ai commandé un accessoire hier et je partage mon retour demain. Je partage cet avis après mon utilisation. Référence de publication 061.,0,neutre
+63,P062,2026-12-06,"Très mauvaise expérience, mon problème n'a toujours pas été résolu. C'est mon retour personnel aujourd'hui. Référence de publication 062.",-2,négatif
+64,P063,2026-12-07,La livraison est arrivée en retard et le colis était abîmé. J'en parle après avoir testé le service. Référence de publication 063.,-2,négatif
+65,P064,2026-12-08,"Le produit est décevant, la qualité ne correspond pas à la description. Mon commentaire concerne mon expérience récente. Référence de publication 064.",0,neutre
+66,P065,2026-12-09,J'ai consulté les horaires et les informations sur le site. Je publie cette observation pour la communauté. Référence de publication 065.,0,neutre
+67,P066,2026-12-10,La robotique sera au centre de la conférence de vendredi. Je partage cet avis après mon utilisation. Référence de publication 066.,0,neutre
+68,P067,2026-12-11,"Commande reçue rapidement, emballage impeccable et produit conforme. C'est mon retour personnel aujourd'hui. Référence de publication 067.",1,positif
+69,P068,2026-12-12,"Une expérience agréable du début à la fin, bravo à l'équipe. J'en parle après avoir testé le service. Référence de publication 068.",2,positif
+70,P069,2026-12-13,Le site est simple à utiliser et la navigation est fluide. Mon commentaire concerne mon expérience récente. Référence de publication 069.,1,positif
+71,P070,2026-12-14,"Excellent rapport qualité-prix, je suis totalement satisfait. Je publie cette observation pour la communauté. Référence de publication 070.",3,positif
+72,P071,2026-12-01,"Merci pour votre aide, le problème a été réglé efficacement. Je partage cet avis après mon utilisation. Référence de publication 071.",0,neutre
+73,P072,2026-12-02,J'ai comparé les différentes offres avant de choisir. C'est mon retour personnel aujourd'hui. Référence de publication 072.,0,neutre
+74,P073,2026-12-03,J'ai commandé un accessoire hier et je partage mon retour demain. J'en parle après avoir testé le service. Référence de publication 073.,0,neutre
+75,P074,2026-12-04,"Super expérience avec cette application, tout fonctionne parfaitement. Mon commentaire concerne mon expérience récente. Référence de publication 074.",1,positif
+76,P075,2026-12-05,La livraison est arrivée en retard et le colis était abîmé. Je publie cette observation pour la communauté. Référence de publication 075.,-2,négatif
+77,P076,2026-12-06,"Le produit est décevant, la qualité ne correspond pas à la description. Je partage cet avis après mon utilisation. Référence de publication 076.",0,neutre
+78,P077,2026-12-07,J'ai consulté les horaires et les informations sur le site. C'est mon retour personnel aujourd'hui. Référence de publication 077.,0,neutre
+79,P078,2026-12-08,"Cette application plante souvent, c'est vraiment frustrant. J'en parle après avoir testé le service. Référence de publication 078.",-1,négatif
+80,P079,2026-12-09,"Commande reçue rapidement, emballage impeccable et produit conforme. Mon commentaire concerne mon expérience récente. Référence de publication 079.",1,positif
+81,P080,2026-12-10,"Une expérience agréable du début à la fin, bravo à l'équipe. Je publie cette observation pour la communauté. Référence de publication 080.",2,positif
+82,P081,2026-12-11,Une formation en robotique commence la semaine prochaine. Je partage cet avis après mon utilisation. Référence de publication 081.,0,neutre
+83,P082,2026-12-12,"Excellent rapport qualité-prix, je suis totalement satisfait. C'est mon retour personnel aujourd'hui. Référence de publication 082.",3,positif
+84,P083,2026-12-13,Le support n'a jamais répondu à ma demande. J'en parle après avoir testé le service. Référence de publication 083.,0,neutre
+85,P084,2026-12-14,J'ai comparé les différentes offres avant de choisir. Mon commentaire concerne mon expérience récente. Référence de publication 084.,0,neutre
+86,P085,2026-12-01,"Je ne suis pas satisfait du service, la réponse a été beaucoup trop lente. Je publie cette observation pour la communauté. Référence de publication 085.",-2,négatif
+87,P086,2026-12-02,"Super expérience avec cette application, tout fonctionne parfaitement. Je partage cet avis après mon utilisation. Référence de publication 086.",1,positif
+88,P087,2026-12-03,Une nouvelle version de l'application est annoncée cette semaine. C'est mon retour personnel aujourd'hui. Référence de publication 087.,0,neutre
+89,P088,2026-12-04,"Le produit est décevant, la qualité ne correspond pas à la description. J'en parle après avoir testé le service. Référence de publication 088.",0,neutre
+90,P089,2026-12-05,L'équipe a été professionnelle et vraiment à l'écoute. Mon commentaire concerne mon expérience récente. Référence de publication 089.,1,positif
+91,P090,2026-12-06,"J'adore cette nouvelle fonctionnalité, elle me fait gagner du temps. Je publie cette observation pour la communauté. Référence de publication 090.",1,positif
+92,P091,2026-12-07,"Commande reçue rapidement, emballage impeccable et produit conforme. Je partage cet avis après mon utilisation. Référence de publication 091.",1,positif
+93,P092,2026-12-08,Le site est lent et la navigation devient pénible. C'est mon retour personnel aujourd'hui. Référence de publication 092.,-2,négatif
+94,P093,2026-12-09,Je teste cette plateforme et je publierai un avis plus tard. J'en parle après avoir testé le service. Référence de publication 093.,0,neutre
+95,P094,2026-12-10,"La commande est incomplète, je suis très mécontent. Mon commentaire concerne mon expérience récente. Référence de publication 094.",-2,négatif
+96,P095,2026-12-11,"Merci pour votre aide, le problème a été réglé efficacement. Je publie cette observation pour la communauté. Référence de publication 095.",0,neutre
+97,P096,2026-12-12,La robotique fait partie des thèmes du forum étudiant. Je partage cet avis après mon utilisation. Référence de publication 096.,0,neutre
+98,P097,2026-12-13,J'ai commandé un accessoire hier et je partage mon retour demain. C'est mon retour personnel aujourd'hui. Référence de publication 097.,0,neutre
+99,P098,2026-12-14,"Très mauvaise expérience, mon problème n'a toujours pas été résolu. J'en parle après avoir testé le service. Référence de publication 098.",-2,négatif
+100,P099,2026-12-01,Une nouvelle version de l'application est annoncée cette semaine. Mon commentaire concerne mon expérience récente. Référence de publication 099.,0,neutre
+101,P100,2026-12-02,La commande porte le numéro indiqué dans mon espace client. Je publie cette observation pour la communauté. Référence de publication 100.,0,neutre
+102,P101,2026-12-03,L'équipe a été professionnelle et vraiment à l'écoute. Je partage cet avis après mon utilisation. Référence de publication 101.,1,positif
+103,P102,2026-12-04,Le produit existe en plusieurs tailles et couleurs. C'est mon retour personnel aujourd'hui. Référence de publication 102.,0,neutre
+104,P103,2026-12-05,"Je regrette cet achat, le rapport qualité-prix est mauvais. J'en parle après avoir testé le service. Référence de publication 103.",-1,négatif
+105,P104,2026-12-06,Le site est lent et la navigation devient pénible. Mon commentaire concerne mon expérience récente. Référence de publication 104.,-2,négatif
+106,P105,2026-12-07,Le site est simple à utiliser et la navigation est fluide. Je publie cette observation pour la communauté. Référence de publication 105.,1,positif
+107,P106,2026-12-08,Un atelier de robotique est organisé dans notre école cette semaine. Je partage cet avis après mon utilisation. Référence de publication 106.,0,neutre
+108,P107,2026-12-09,"Merci pour votre aide, le problème a été réglé efficacement. C'est mon retour personnel aujourd'hui. Référence de publication 107.",0,neutre
+109,P108,2026-12-10,"Une expérience compliquée, je ne recommande pas ce service. J'en parle après avoir testé le service. Référence de publication 108.",1,positif
+110,P109,2026-12-11,"Je ne suis pas satisfait du service, la réponse a été beaucoup trop lente. Mon commentaire concerne mon expérience récente. Référence de publication 109.",-2,négatif
+111,P110,2026-12-12,Le service est disponible du lundi au vendredi. Je publie cette observation pour la communauté. Référence de publication 110.,0,neutre
+112,P111,2026-12-13,Je découvre un projet de robotique appliqué aux services numériques. Je partage cet avis après mon utilisation. Référence de publication 111.,0,neutre
+113,P112,2026-12-14,"Très bonne qualité, je recommande vivement ce produit. C'est mon retour personnel aujourd'hui. Référence de publication 112.",3,positif
+114,P113,2026-12-01,Le service client est désagréable et ne répond pas clairement. J'en parle après avoir testé le service. Référence de publication 113.,-1,négatif
+115,P114,2026-12-02,"J'adore cette nouvelle fonctionnalité, elle me fait gagner du temps. Mon commentaire concerne mon expérience récente. Référence de publication 114.",1,positif
+116,P115,2026-12-03,Une notification a été envoyée après la mise à jour. Je publie cette observation pour la communauté. Référence de publication 115.,0,neutre
+117,P116,2026-12-04,Le magasin propose également un retrait sur place. Je partage cet avis après mon utilisation. Référence de publication 116.,0,neutre
+118,P117,2026-12-05,Le site est simple à utiliser et la navigation est fluide. C'est mon retour personnel aujourd'hui. Référence de publication 117.,1,positif
+119,P118,2026-12-06,"La commande est incomplète, je suis très mécontent. J'en parle après avoir testé le service. Référence de publication 118.",-2,négatif
+120,P119,2026-12-07,Le support n'a jamais répondu à ma demande. Mon commentaire concerne mon expérience récente. Référence de publication 119.,0,neutre
+121,P120,2026-12-08,"Application pratique et interface claire, très bonne découverte. Je publie cette observation pour la communauté. Référence de publication 120.",2,positif
+122,P121,2026-12-09,Les innovations en robotique sont présentées dans cette exposition. Je partage cet avis après mon utilisation. Référence de publication 121.,0,neutre
+123,P122,2026-12-10,"Très mauvaise expérience, mon problème n'a toujours pas été résolu. C'est mon retour personnel aujourd'hui. Référence de publication 122.",-2,négatif
+124,P123,2026-12-11,Une nouvelle version de l'application est annoncée cette semaine. J'en parle après avoir testé le service. Référence de publication 123.,0,neutre
+125,P124,2026-12-12,"Le produit est décevant, la qualité ne correspond pas à la description. Mon commentaire concerne mon expérience récente. Référence de publication 124.",0,neutre
+126,P125,2026-12-13,L'équipe a été professionnelle et vraiment à l'écoute. Je publie cette observation pour la communauté. Référence de publication 125.,1,positif
+127,P126,2026-12-14,Notre club prépare une démonstration de robotique pour les visiteurs. Je partage cet avis après mon utilisation. Référence de publication 126.,0,neutre
+128,P127,2026-12-01,"Commande reçue rapidement, emballage impeccable et produit conforme. C'est mon retour personnel aujourd'hui. Référence de publication 127.",1,positif
+129,P128,2026-12-02,Le magasin propose également un retrait sur place. J'en parle après avoir testé le service. Référence de publication 128.,0,neutre
+130,P129,2026-12-03,Je teste cette plateforme et je publierai un avis plus tard. Mon commentaire concerne mon expérience récente. Référence de publication 129.,0,neutre
+131,P130,2026-12-04,Le formulaire demande une adresse e-mail et un numéro de commande. Je publie cette observation pour la communauté. Référence de publication 130.,0,neutre
+132,P131,2026-12-05,"Merci pour votre aide, le problème a été réglé efficacement. Je partage cet avis après mon utilisation. Référence de publication 131.",0,neutre
+133,P132,2026-12-06,"Application pratique et interface claire, très bonne découverte. C'est mon retour personnel aujourd'hui. Référence de publication 132.",2,positif
+134,P133,2026-12-07,J'ai commandé un accessoire hier et je partage mon retour demain. J'en parle après avoir testé le service. Référence de publication 133.,0,neutre
+135,P134,2026-12-08,Le service est disponible du lundi au vendredi. Mon commentaire concerne mon expérience récente. Référence de publication 134.,0,neutre
+136,P135,2026-12-09,"La livraison est arrivée à l'heure, franchement excellent service. Je publie cette observation pour la communauté. Référence de publication 135.",1,positif
+137,P136,2026-12-10,Le sujet de robotique a suscité plusieurs questions pendant la séance. Je partage cet avis après mon utilisation. Référence de publication 136.,0,neutre
+138,P137,2026-12-11,L'équipe a été professionnelle et vraiment à l'écoute. C'est mon retour personnel aujourd'hui. Référence de publication 137.,1,positif
+139,P138,2026-12-12,Le produit existe en plusieurs tailles et couleurs. J'en parle après avoir testé le service. Référence de publication 138.,0,neutre
+140,P139,2026-12-13,Une notification a été envoyée après la mise à jour. Mon commentaire concerne mon expérience récente. Référence de publication 139.,0,neutre
+141,P140,2026-12-14,"Une expérience agréable du début à la fin, bravo à l'équipe. Je publie cette observation pour la communauté. Référence de publication 140.",2,positif
+142,P141,2026-12-01,"Aucune amélioration depuis la dernière mise à jour, quelle déception. Je partage cet avis après mon utilisation. Référence de publication 141.",-1,négatif
+143,P142,2026-12-02,"La commande est incomplète, je suis très mécontent. C'est mon retour personnel aujourd'hui. Référence de publication 142.",-2,négatif
+144,P143,2026-12-03,"Merci pour votre aide, le problème a été réglé efficacement. J'en parle après avoir testé le service. Référence de publication 143.",0,neutre
+145,P144,2026-12-04,J'ai comparé les différentes offres avant de choisir. Mon commentaire concerne mon expérience récente. Référence de publication 144.,0,neutre
+146,P145,2026-12-05,"Je ne suis pas satisfait du service, la réponse a été beaucoup trop lente. Je publie cette observation pour la communauté. Référence de publication 145.",-2,négatif
+147,P146,2026-12-06,"Super expérience avec cette application, tout fonctionne parfaitement. Je partage cet avis après mon utilisation. Référence de publication 146.",1,positif
+148,P147,2026-12-07,La livraison est arrivée en retard et le colis était abîmé. C'est mon retour personnel aujourd'hui. Référence de publication 147.,-2,négatif
+149,P148,2026-12-08,La commande porte le numéro indiqué dans mon espace client. J'en parle après avoir testé le service. Référence de publication 148.,0,neutre
+150,P149,2026-12-09,L'équipe a été professionnelle et vraiment à l'écoute. Mon commentaire concerne mon expérience récente. Référence de publication 149.,1,positif
+151,P150,2026-12-10,"J'adore cette nouvelle fonctionnalité, elle me fait gagner du temps. Je publie cette observation pour la communauté. Référence de publication 150.",1,positif
