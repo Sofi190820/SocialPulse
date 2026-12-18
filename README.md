@@ -41,3 +41,18 @@ Les tests de référence supposent les fichiers d’origine. tests/resultats.csv
 - app.py assure la navigation et les graphiques Plotly. config.json contient les chemins du projet, le format CSV, la durée et le seuil.
 - src/importation.py vérifie le CSV. src/nettoyage.py déduplique les lignes. src/sentiment.py gère les lexiques et le score. src/tendances.py calcule les fréquences. src/bilan.py assemble les traitements, filtres et exports.
 - Les données sont synthétiques. Les formulations répétées peuvent influencer les fréquences. L’analyse lexicale ne comprend pas le sarcasme et certaines négations complexes. Les expressions rares peuvent déclencher une alerte. Une journée absente de la source ne permet pas une comparaison complète.
+
+## Technologies et démonstration
+
+Python exécute les traitements. Streamlit fournit l’interface, le module csv lit les fichiers, Plotly produit les graphiques interactifs et pytest exécute les tests. L’équipe utilise Git et GitHub pour suivre les contributions.
+
+Le montage SocialPulse_Demo.mp4 présente six vues annotées. Les captures sont extraites de cette vidéo.
+
+1. [Vue d’ensemble et sentiments](captures/vue-01.png)
+2. [Comparaison des fréquences](captures/vue-02.png)
+3. [Filtre sur « robotique »](captures/vue-03.png)
+4. [Publications filtrées et option d’export](captures/vue-04.png)
+5. [Rapport hebdomadaire](captures/vue-05.png)
+6. [Rejets sur le jeu de démonstration](captures/vue-06.png)
+
+Consulter le [tableau des scénarios](tests/resultats.csv), le [bilan](resultats_projet/bilan.csv), les [publications analysées](resultats_projet/publications.csv) et le [rapport](resultats_projet/rapport.txt).
